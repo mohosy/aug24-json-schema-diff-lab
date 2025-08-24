@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON Schema Diff Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <p class="tag">August 24, 2025 Project</p>
+      <h1>JSON Schema Diff Lab</h1>
+      <p>Compare two JSON schemas and inspect added, removed, and changed fields.</p>
+
+      <div class="editors">
+        <label>
+          Old Schema
+          <textarea id="left" rows="16">{
+  "user": {
+    "id": "number",
+    "name": "string",
+    "email": "string"
+  },
+  "active": "boolean"
+}</textarea>
+        </label>
+
+        <label>
+          New Schema
+          <textarea id="right" rows="16">{
+  "user": {
+    "id": "number",
+    "name": "string",
+    "email": "string",
+    "role": "string"
+  },
+  "active": "boolean",
+  "lastLogin": "string"
+}</textarea>
+        </label>
+      </div>
+
+      <div class="buttons">
+        <button id="compare">Compare</button>
+        <button id="swap">Swap</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Diff Output</h2>
+      <div id="summary" class="summary"></div>
+      <ul id="diffList" class="diff-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
